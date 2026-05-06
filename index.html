@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sticky Notes</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="app-container" id="appContainer">
+        <!-- Menu Bar -->
+        <div class="title-bar">
+            <input type="text" id="noteHeading" class="note-heading" value="Untitled" maxlength="36">
+            <div class="window-controls">
+                <button class="icon-btn" id="btnSavedNotes" title="Saved Notes"><i class="fa-solid fa-note-sticky"></i></button>
+                <button class="icon-btn" id="btnAdd" title="Add Note"><i class="fa-solid fa-plus"></i></button>
+                <button class="icon-btn" id="btnSettings" title="Preferences"><i class="fa-solid fa-sliders"></i></button>
+                <button class="icon-btn" id="btnPalette" title="Color Palette"><i class="fa-solid fa-palette"></i></button>
+                <button class="icon-btn" id="btnOverlay" title="Always on Top"><i class="fa-solid fa-layer-group"></i></button>
+                <button class="icon-btn" id="btnClose" title="Close"><i class="fa-solid fa-circle-xmark"></i></button>
+            </div>
+        </div>
+
+        <!-- Note Body -->
+        <textarea id="noteBody" placeholder="Start Taking Notes..."></textarea>
+
+        <!-- Modals and Dropdowns -->
+        <div id="settingsMenu" class="dropdown hidden">
+            <div class="setting-row">
+                <span>Font Color</span>
+                <div class="toggle-group">
+                    <button class="color-toggle white active" data-color="#FFFFFF"></button>
+                    <button class="color-toggle black" data-color="#000000"></button>
+                </div>
+            </div>
+            <div class="setting-row">
+                <span>Size</span>
+                <div class="size-input-wrapper">
+                    <input type="number" id="fontSizeInput" value="16" min="6" max="72">
+                    <span>px</span>
+                </div>
+            </div>
+            <div class="font-list">
+                <div class="font-option active" style="font-family: Consolas;">Consolas</div>
+                <div class="font-option" style="font-family: 'Courier New';">Courier New</div>
+                <div class="font-option" style="font-family: Inter;">Inter</div>
+                <div class="font-option" style="font-family: 'Instrument Serif';">Instrument Serif</div>
+                <div class="font-option" style="font-family: 'JetBrains Mono';">JetBrains Mono</div>
+                <div class="font-option" style="font-family: 'Open Sans';">Open Sans</div>
+                <div class="font-option" style="font-family: Roboto;">Roboto</div>
+            </div>
+        </div>
+
+        <div id="paletteMenu" class="dropdown palette-dropdown hidden">
+            <button class="theme-color" style="background: #37E678;" data-theme="#37E678"></button>
+            <button class="theme-color" style="background: #FF6464;" data-theme="#FF6464"></button>
+            <button class="theme-color" style="background: #78D0FF;" data-theme="#78D0FF"></button>
+            <button class="theme-color" style="background: #484848;" data-theme="#484848"></button>
+        </div>
+
+        <div id="savedNotesModal" class="modal hidden">
+            <div class="modal-content" id="savedNotesList">
+                <!-- Notes will be injected here via JS -->
+            </div>
+        </div>
+    </div>
+    <script src="renderer.js"></script>
+</body>
+</html>

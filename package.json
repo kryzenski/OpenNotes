@@ -1,0 +1,24 @@
+{
+  "name": "sticky-notes-app",
+  "version": "1.0.0",
+  "description": "A sticky notes desktop application using Electron",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.abhi.stickynotes",
+    "productName": "Sticky Notes",
+    "win": {
+      "target": "nsis"
+    },
+    "files": [
+      "**/*"
+    ]
+  },
+  "devDependencies": {
+    "electron": "^30.0.0",
+    "electron-builder": "^26.8.1"
+  }
+}
